@@ -13,13 +13,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get decisionSubtitle =>
-      'Crie sua conta ou faça login para reservar e gerenciar seus compromissos.';
+      'Crie a sua conta ou faça login para reservar e gerir os seus compromissos.';
 
   @override
   String get loginButton => 'Entrar';
 
   @override
-  String get signupButton => 'Cadastrar';
+  String get signupButton => 'Registar';
 
   @override
   String get signInWith => 'Entrar com';
@@ -58,7 +58,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get signupWelcome => 'Bem-vindo,';
 
   @override
-  String get signupSubtitle => 'Cadastrar!';
+  String get signupSubtitle => 'Registar!';
 
   @override
   String get signupFirstNameHint => 'Nome';
@@ -85,16 +85,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get signupOrText => 'OU';
 
   @override
-  String get signupWithText => 'Cadastre-se com';
+  String get signupWithText => 'Registe-se com';
 
   @override
   String get signupEmptyFieldsError => 'Por favor, preencha todos os campos';
 
   @override
-  String get signupSuccessMessage => 'Cadastro realizado com sucesso!';
+  String get signupSuccessMessage => 'Registo realizado com sucesso!';
 
   @override
-  String get signupFailedMessage => 'Falha no cadastro';
+  String get signupFailedMessage => 'Falha no registo';
 
   @override
   String signupErrorMessage(String error) {
@@ -319,6 +319,30 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get profileLogout => 'Sair';
+
+  @override
+  String get deleteAccountButton => 'Eliminar conta';
+
+  @override
+  String get deleteAccountTitle => 'Eliminar conta?';
+
+  @override
+  String get deleteAccountMessage =>
+      'Esta ação elimina permanentemente o seu perfil, moradas, favoritos e avaliações, e cancela as suas marcações futuras. As encomendas anteriores são mantidas de forma anonimizada por motivos legais e contabilísticos. Não é possível anular.';
+
+  @override
+  String get deleteAccountConfirm => 'Eliminar';
+
+  @override
+  String get deleteAccountCancel => 'Cancelar';
+
+  @override
+  String get deleteAccountFailed =>
+      'Não foi possível eliminar a sua conta. Tente novamente ou contacte o suporte.';
+
+  @override
+  String get supportEmailUnavailable =>
+      'Não foi possível abrir a app de email. Escreva para support@probeautyapp.com';
 
   @override
   String get profileEditTitle => 'Editar detalhes do perfil';

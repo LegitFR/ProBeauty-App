@@ -321,6 +321,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profileLogout => 'Cerrar sesión';
 
   @override
+  String get deleteAccountButton => 'Eliminar cuenta';
+
+  @override
+  String get deleteAccountTitle => '¿Eliminar cuenta?';
+
+  @override
+  String get deleteAccountMessage =>
+      'Esto elimina de forma permanente tu perfil, direcciones, favoritos y reseñas, y cancela tus reservas próximas. Los pedidos anteriores se conservan de forma anonimizada por motivos legales y contables. No se puede deshacer.';
+
+  @override
+  String get deleteAccountConfirm => 'Eliminar';
+
+  @override
+  String get deleteAccountCancel => 'Cancelar';
+
+  @override
+  String get deleteAccountFailed =>
+      'No pudimos eliminar tu cuenta. Inténtalo de nuevo o contacta con soporte.';
+
+  @override
+  String get supportEmailUnavailable =>
+      'No se pudo abrir tu app de correo. Escribe a support@probeautyapp.com';
+
+  @override
   String get profileEditTitle => 'Editar detalles del perfil';
 
   @override

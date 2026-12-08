@@ -697,6 +697,48 @@ abstract class AppLocalizations {
   /// **'Logout'**
   String get profileLogout;
 
+  /// No description provided for @deleteAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountButton;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your profile, addresses, favourites and reviews, and cancels your upcoming bookings. Past orders are kept in anonymised form for legal and accounting purposes. This cannot be undone.'**
+  String get deleteAccountMessage;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get deleteAccountCancel;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not delete your account. Please try again or contact support.'**
+  String get deleteAccountFailed;
+
+  /// No description provided for @supportEmailUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open your email app. Write to support@probeautyapp.com'**
+  String get supportEmailUnavailable;
+
   /// No description provided for @profileEditTitle.
   ///
   /// In en, this message translates to:

@@ -32,9 +32,6 @@ class GoogleAuthService {
 
       final GoogleSignInAuthentication auth = await account.authentication;
 
-      debugPrint("ACCESS TOKEN = ${auth.accessToken}");
-      debugPrint("ID TOKEN = ${auth.idToken}");
-
       final String? idToken = auth.idToken;
       final String? accessToken = auth.accessToken;
 
@@ -71,10 +68,6 @@ class GoogleAuthService {
 
       debugPrint(
         "BACKEND STATUS CODE = ${response.statusCode}",
-      );
-
-      debugPrint(
-        "BACKEND RESPONSE = ${response.body}",
       );
 
       final Map<String, dynamic> data =

@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:probeauty_app/l10n/app_localizations.dart';
 import 'package:probeauty_app/resources/AppColors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:probeauty_app/services/apple_auth_service.dart';
 import 'package:probeauty_app/services/google_auth_service.dart';
+import 'package:probeauty_app/widgets/apple_sign_in_button.dart';
 
 class DecisionScreen extends StatefulWidget {
   const DecisionScreen({super.key});
@@ -218,6 +220,15 @@ class _DecisionScreenState extends State<DecisionScreen> {
                               ),
                             ),
                           ),
+                          if (AppleAuthService.isSupported) ...[
+                            const SizedBox(width: 24),
+                            AppleSignInButton(
+                              color: Colors.white,
+                              onSuccess: () {
+                                Navigator.pushReplacementNamed(context, '/home');
+                              },
+                            ),
+                          ],
                         ],
                       ),
                     ],

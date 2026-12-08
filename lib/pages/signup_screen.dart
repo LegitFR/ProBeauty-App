@@ -6,7 +6,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:probeauty_app/l10n/app_localizations.dart';
 import 'package:probeauty_app/resources/AppColors.dart';
 import 'package:probeauty_app/services/api_client.dart';
+import 'package:probeauty_app/services/apple_auth_service.dart';
 import 'package:probeauty_app/services/google_auth_service.dart';
+import 'package:probeauty_app/widgets/apple_sign_in_button.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -468,6 +470,18 @@ class _SignupScreenState extends State<SignupScreen> {
                           height: 25,
                         ),
                       ),
+                      if (AppleAuthService.isSupported) ...[
+                        const SizedBox(width: 24),
+                        AppleSignInButton(
+                          onSuccess: () {
+                            Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              "/main",
+                              (route) => false,
+                            );
+                          },
+                        ),
+                      ],
                       // SvgPicture.asset(
                       //   "assets/images/icons/facebook.svg",
                       //   width: 25,

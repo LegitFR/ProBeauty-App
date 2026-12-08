@@ -2,9 +2,9 @@
   "@@locale": "pt",
 
   "decisionGreeting": "Olá!",
-  "decisionSubtitle": "Crie sua conta ou faça login para reservar e gerenciar seus compromissos.",
+  "decisionSubtitle": "Crie a sua conta ou faça login para reservar e gerir os seus compromissos.",
   "loginButton": "Entrar",
-  "signupButton": "Cadastrar",
+  "signupButton": "Registar",
   "signInWith": "Entrar com",
   "continueAsGuest": "Continuar como convidado",
 
@@ -19,7 +19,7 @@
   "loginErrorMessage": "Erro: {error}",
 
   "signupWelcome": "Bem-vindo,",
-  "signupSubtitle": "Cadastrar!",
+  "signupSubtitle": "Registar!",
 
   "signupFirstNameHint": "Nome",
   "signupLastNameHint": "Sobrenome",
@@ -31,11 +31,11 @@
 
   "signupAlreadyMember": "Já é membro?",
   "signupOrText": "OU",
-  "signupWithText": "Cadastre-se com",
+  "signupWithText": "Registe-se com",
 
   "signupEmptyFieldsError": "Por favor, preencha todos os campos",
-  "signupSuccessMessage": "Cadastro realizado com sucesso!",
-  "signupFailedMessage": "Falha no cadastro",
+  "signupSuccessMessage": "Registo realizado com sucesso!",
+  "signupFailedMessage": "Falha no registo",
   "signupErrorMessage": "Erro: {error}",
 
   "bottomNavHome": "Meu Precut",
@@ -136,6 +136,13 @@
   "profileLanguageEnglish": "Inglês",
   "profileSupport": "Suporte",
   "profileLogout": "Sair",
+  "deleteAccountButton": "Eliminar conta",
+  "deleteAccountTitle": "Eliminar conta?",
+  "deleteAccountMessage": "Esta ação elimina permanentemente o seu perfil, moradas, favoritos e avaliações, e cancela as suas marcações futuras. As encomendas anteriores são mantidas de forma anonimizada por motivos legais e contabilísticos. Não é possível anular.",
+  "deleteAccountConfirm": "Eliminar",
+  "deleteAccountCancel": "Cancelar",
+  "deleteAccountFailed": "Não foi possível eliminar a sua conta. Tente novamente ou contacte o suporte.",
+  "supportEmailUnavailable": "Não foi possível abrir a app de email. Escreva para support@probeautyapp.com",
 
   "profileEditTitle": "Editar detalhes do perfil",
 

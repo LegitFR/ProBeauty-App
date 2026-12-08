@@ -1,10 +1,16 @@
+import 'dart:convert';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:probeauty_app/l10n/app_localizations.dart';
 import 'package:probeauty_app/pages/decision_screen.dart';
 import 'package:probeauty_app/pages/language_selection_screen.dart';
 import 'package:probeauty_app/resources/AppColors.dart';
+import 'package:probeauty_app/services/api_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -32,6 +38,132 @@ class _ProfileScreenState extends State<ProfileScreen> {
       userName = prefs.getString("userName") ?? "User";
       userEmail = prefs.getString("userEmail") ?? "";
     });
+  }
+
+  Future<void> _contactSupport() async {
+    final l10n = AppLocalizations.of(context)!;
+    final uri = Uri(
+      scheme: 'mailto',
+      path: 'support@probeautyapp.com',
+      query: 'subject=ProBeauty%20Support',
+    );
+
+    var opened = false;
+    try {
+      opened = await launchUrl(uri);
+    } catch (_) {
+      opened = false;
+    }
+
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.supportEmailUnavailable)));
+    }
+  }
+
+  Future<void> _deleteAccount() async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.softIvory,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        title: Text(
+          l10n.deleteAccountTitle,
+          style: const TextStyle(
+            fontFamily: "PoppinsSemiBold",
+            color: Colors.black,
+          ),
+        ),
+        content: Text(
+          l10n.deleteAccountMessage,
+          style: const TextStyle(
+            fontFamily: "PoppinsRegular",
+            color: Colors.black87,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(
+              l10n.deleteAccountCancel,
+              style: const TextStyle(
+                color: Colors.black54,
+                fontFamily: "PoppinsMedium",
+              ),
+            ),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red.shade700,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(
+              l10n.deleteAccountConfirm,
+              style: const TextStyle(
+                color: Colors.white,
+                fontFamily: "PoppinsSemiBold",
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const Center(child: CircularProgressIndicator()),
+    );
+
+    String? errorMessage;
+    try {
+      final response = await ApiClient.delete("/api/v1/user/me");
+
+      if (response.statusCode != 200) {
+        try {
+          final body = jsonDecode(response.body);
+          errorMessage = body is Map ? body["message"] as String? : null;
+        } catch (_) {}
+        errorMessage ??= l10n.deleteAccountFailed;
+      }
+    } catch (_) {
+      errorMessage = l10n.deleteAccountFailed;
+    }
+
+    if (!mounted) return;
+    Navigator.of(context, rootNavigator: true).pop(); // close the loader
+
+    if (errorMessage != null) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(errorMessage)));
+      return;
+    }
+
+    // Best-effort sign-out of the social providers, then wipe the local session.
+    try {
+      await GoogleSignIn().signOut();
+      await FirebaseAuth.instance.signOut();
+    } catch (_) {}
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+
+    if (!mounted) return;
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const DecisionScreen()),
+      (_) => false,
+    );
   }
 
   String _getInitials(String name) {
@@ -233,17 +365,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   const SizedBox(width: 15),
                   TextButton.icon(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            "Support feature coming soon.",
-                          ),
-                        ),
-                      );
-                    },
+                    onPressed: _contactSupport,
                     icon: SvgPicture.asset(
                       'assets/images/icons/support_icon.svg',
                       height: 22,
@@ -357,6 +479,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       color: Colors.white,
                       fontSize: 16,
                       fontFamily: 'PoppinsSemiBold',
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              // Delete account (required by App Store guideline 5.1.1(v))
+              Center(
+                child: TextButton(
+                  onPressed: _deleteAccount,
+                  child: Text(
+                    l10n.deleteAccountButton,
+                    style: TextStyle(
+                      color: Colors.red.shade700,
+                      fontFamily: 'PoppinsMedium',
                     ),
                   ),
                 ),

@@ -59,10 +59,12 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBoCE6dfLorMNBlCo3W5Is4-mrKCWgtFMc',
-    appId: '1:568953432506:ios:39895d89b9c71032aad583',
+    appId: '1:568953432506:ios:8fefaffe45fd16a1aad583',
     messagingSenderId: '568953432506',
     projectId: 'probeauty-2025',
     storageBucket: 'probeauty-2025.firebasestorage.app',
-    iosBundleId: 'com.example.probeautyApp',
+    iosClientId:
+        '568953432506-n5j0ltt5vmmc1ccv3ebeel8fbnjr0kur.apps.googleusercontent.com',
+    iosBundleId: 'com.probeautyapp.ios',
   );
 }

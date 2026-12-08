@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:probeauty_app/l10n/app_localizations.dart';
 import 'package:probeauty_app/resources/AppColors.dart';
+import 'package:probeauty_app/services/apple_auth_service.dart';
 import 'package:probeauty_app/services/google_auth_service.dart';
+import 'package:probeauty_app/widgets/apple_sign_in_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:probeauty_app/services/notification_service.dart';
 import 'package:probeauty_app/services/api_client.dart';
@@ -352,6 +354,18 @@ class _LoginScreenState extends State<LoginScreen> {
                           height: 25,
                         ),
                       ),
+                      if (AppleAuthService.isSupported) ...[
+                        const SizedBox(width: 24),
+                        AppleSignInButton(
+                          onSuccess: () {
+                            Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              "/main",
+                              (route) => false,
+                            );
+                          },
+                        ),
+                      ],
                     ],
                   ),
                   SizedBox(height: size.height * 0.018),

@@ -725,7 +725,7 @@ class _SalonCardState extends State<SalonCard> {
             image: (data["thumbnail"] != null &&
                     data["thumbnail"].toString().isNotEmpty)
                 ? data["thumbnail"]
-                : "https://dev.me/products/image-placeholder",
+                : "",
             initialCategory: _findCategory(data["services"], serviceId),
           ),
         ),

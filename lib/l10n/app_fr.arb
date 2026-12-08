@@ -130,6 +130,13 @@
   "profileLanguageEnglish": "Anglais",
   "profileSupport": "Support",
   "profileLogout": "Déconnexion",
+  "deleteAccountButton": "Supprimer le compte",
+  "deleteAccountTitle": "Supprimer le compte ?",
+  "deleteAccountMessage": "Cette action supprime définitivement votre profil, vos adresses, vos favoris et vos avis, et annule vos réservations à venir. Les commandes passées sont conservées sous forme anonymisée pour des raisons légales et comptables. Cette action est irréversible.",
+  "deleteAccountConfirm": "Supprimer",
+  "deleteAccountCancel": "Annuler",
+  "deleteAccountFailed": "Impossible de supprimer votre compte. Veuillez réessayer ou contacter le support.",
+  "supportEmailUnavailable": "Impossible d'ouvrir votre application e-mail. Écrivez à support@probeautyapp.com",
 
   "savedAddressTitle": "Adresses enregistrées",
   "savedAddressAddNew": "Ajouter une nouvelle adresse",

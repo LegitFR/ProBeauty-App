@@ -82,19 +82,26 @@ class AppointmentInfo extends StatelessWidget {
             // ===== Salon Image =====
             Stack(
               children: [
-                Image.network(
-                  (salon.image != null && salon.image!.isNotEmpty)
-                      ? salon.image!
-                      : "https://via.placeholder.com/600x400",
-                  width: double.infinity,
-                  height: screenHeight * 0.3,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Image.asset(
+                if (salon.image != null && salon.image!.isNotEmpty)
+                  Image.network(
+                    salon.image!,
+                    width: double.infinity,
+                    height: screenHeight * 0.3,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Image.asset(
+                      "assets/images/appointments/saloon_thumb_1.png",
+                      width: double.infinity,
+                      height: screenHeight * 0.3,
+                      fit: BoxFit.cover,
+                    ),
+                  )
+                else
+                  Image.asset(
                     "assets/images/appointments/saloon_thumb_1.png",
+                    width: double.infinity,
                     height: screenHeight * 0.3,
                     fit: BoxFit.cover,
                   ),
-                ),
               ],
             ),
 
